@@ -4,6 +4,7 @@
 Fast checks only (a few minutes). The nonexistence computations (nullity 0 mod p, coloop pruning up to H = 32)
 are re-run with the commands listed in README.md; their outputs are in logs/.
 """
+import os
 import re
 import subprocess
 import sys
@@ -17,7 +18,8 @@ failures = []
 
 def run(args, must_contain):
     cmd = [sys.executable, *map(str, args)]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=CODE)
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}  # piped output on Windows otherwise defaults to cp1252
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=CODE, env=env)
     out = (r.stdout + r.stderr).strip()
     ok = r.returncode == 0 and all(s in out for s in must_contain)
     label = " ".join(Path(a).name if isinstance(a, Path) else str(a) for a in args)

@@ -124,7 +124,7 @@ def main():
                 mom[i] += w * m
         worst = max(worst, max(abs(v) for v in mom.values()))
         assert all(v == 0 for v in mom.values()), f"moment failure at coset bottom row {(c, d)}: {dict(mom)}"
-    print(f"(2) all {len(cosets)} cosets: every moment vanishes exactly  =>  X in J_m ∩ (1 {'+' if args.eps > 0 else '-'} S) R")
+    print(f"(2) all {len(cosets)} cosets: every moment vanishes exactly  =>  X in J_m & (1 {'+' if args.eps > 0 else '-'} S) R")
     print("VERIFIED")
 
 
