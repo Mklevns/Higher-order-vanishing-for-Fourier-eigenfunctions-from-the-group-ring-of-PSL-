@@ -54,7 +54,7 @@ This takes a few minutes. It checks the following:
 - **Non-membership in the ideal**, by reduction to PSL₂(𝔽ₚ) with exact integer ranks (`manin_check.py`, `wplus_check.py`, `escape_dim_exact.py`).
 - **That the icosian lattice with q = (2φ/√5)·nrd is E8**, and that q takes values in 2𝔡⁻¹ (`icosian_e8_check.py`).
 - **That exactly 15 of the 30 H = 3 dimensions escape the ideal**, by explicit factorizations of the other 15 (`check_trapped_factor.py`) and by a modular-symbol boundary map (`modular_symbol_dimension.py`).
-- **The cuspidal-invertibility computations in the Questions section**: the p = 11 kernel comparison (`check_cusp11.py`), the counterexamples at the primes 2 and √5 (`check_small_prime_cuspidal.py`, `check_small_prime_rank.py`), and invertibility at all 35 odd unramified primes of norm ≤ 169 (`check_cuspidal_sweep.py`, `check_cuspidal_ideal.py`).
+- **The cuspidal-invertibility computations in the Questions section**: the p = 11 kernel comparison (`check_cusp11.py`), the counterexamples at the primes 2 and √5 (`check_small_prime_cuspidal.py`, `check_small_prime_rank.py`), and invertibility at all 99 odd unramified primes of norm ≤ 529, on all 6,344 cuspidal constituents (`cuspidal_order_sweep.py`, one determinant per torus-character order; log in `logs/cuspidal_order_norm529.txt`), cross-checked by a direct rank computation up to norm 169 (`check_cuspidal_sweep.py`, `check_cuspidal_ideal.py`).
 
 ## Lean proofs
 

@@ -128,7 +128,7 @@ Finite quotients can only show escape, never membership. The matching bound come
 | Conjecture 1.1: no fourth order at all | Open. Supported by the pruning dynamics. |
 | Theorem 5.1 (1) and (2), and the 28/36-matrix escapes | **Proof.** Explicit identity; exact ranks in finite quotients. |
 | Exactly 15 of the 30 H = 3 dimensions escape | **Proof.** Two independent ways (explicit factorizations; boundary map). |
-| The 36-matrix element is invertible on every cuspidal representation at every odd unramified prime | Open. True for all 35 such primes of norm ≤ 169; false at 2 and √5. |
+| The 36-matrix element is invertible on every cuspidal representation at every odd unramified prime | Open. True for all 99 such primes of norm ≤ 529; false at 2 and √5. |
 | Onsets for ℚ(√2) and ℚ(√3) at m ≥ 3 | Computed for ε = +1 only. |
 
 Every row marked **Proof** is re-checked by `python verify_all.py`, except the nonexistence runs. Theorems A and B, the factorization in Theorem 5.1(1) and the E8 Gram matrix are also proved in Lean 4 (`lean/`). The nonexistence runs (Theorems B and C) are reproduced with the commands in the README, and their outputs are in `logs/`.

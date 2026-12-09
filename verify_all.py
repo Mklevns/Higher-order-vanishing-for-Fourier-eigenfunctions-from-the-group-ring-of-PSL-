@@ -63,6 +63,13 @@ if out.count("[]") != 35:
     print(f"FAIL  sweep: {out.count('[]')} of 35 ideals certified")
 run([CODE / "check_cuspidal_ideal.py", 3, 5, 11],
     ["phi -> (3, 0): rank of W Q[G] + J = 56 of 60", "phi -> (8, 0): rank of W Q[G] + J = 660 of 660"])
+out = run([CODE / "cuspidal_order_sweep.py", "--max-norm", 529], [])
+rows = [l.split() for l in out.splitlines() if l.strip()]
+logged = [l.split() for l in (ROOT / "logs" / "cuspidal_order_norm529.txt").read_text().splitlines() if l.strip()]
+final = {tuple(r[:4]): r[5] for r in rows}
+if rows != logged or len(final) != 644 or "0" in final.values():
+    failures.append("cuspidal_order_sweep.py: expected 644 nonzero witnesses matching logs/cuspidal_order_norm529.txt")
+    print(f"FAIL  order sweep: {len(final)} witnesses, matches log: {rows == logged}")
 
 print("\n" + ("ALL CHECKS PASSED" if not failures else f"{len(failures)} CHECK(S) FAILED"))
 sys.exit(1 if failures else 0)
