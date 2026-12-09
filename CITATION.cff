@@ -6,7 +6,7 @@ authors:
     given-names: "[Given name]"
 version: "1.0.0"
 date-released: 2026-12-09
-repository-code: "https://github.com/Mklevns/higher-order-fourier-vanishing"
+repository-code: "https://github.com/Mklevns/Higher-order-vanishing-for-Fourier-eigenfunctions-from-the-group-ring-of-PSL-"
 license:
   - MIT
   - CC-BY-4.0
