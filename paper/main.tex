@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{microtype}
+\usepackage{xurl}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -37,7 +38,7 @@
 \newcommand{\dd}{\mathfrak{d}}
 
 \title{Higher-order vanishing for Fourier eigenfunctions\\ from the group ring of $\PSL(\Z[\varphi])$}
-\author{Michael Evans\ \small Walla Walla Community College}
+\author{Michael Evans\\ \small Walla Walla Community College}
 \date{\today}
 
 \begin{document}
@@ -280,7 +281,7 @@ Let $W_\pm$ be the $H = 2$ elements of Theorem~A.
 \begin{enumerate}
 \item $X_- = (1 - S)(1 + U + U^2)B$ for an explicit $B \in \Z[\Gamma]$ with $12$ terms, all with coefficients $\pm 1$. Hence $W_- \in I_{\mathrm{rel}}$.
 \item $W_+ \notin I_{\mathrm{rel}}$.
-\item In the $H = 3$ box, the $\varepsilon = -1$ second-order solution space has dimension exactly $30$, and its intersection with $(1 - S)(1 + U + U^2)R$ has dimension exactly $15$; so exactly $15$ dimensions escape. Explicit elements that escape it have $28$ and $36$ matrices (files \texttt{cert\_D5\_H3\_order2\_epsminus\_\{nonmanin,fullcuspidal\}.csv}).
+\item In the $H = 3$ box, the $\varepsilon = -1$ second-order solution space has dimension exactly $30$, and its intersection with $(1 - S)(1 + U + U^2)R$ has dimension exactly $15$; so exactly $15$ dimensions escape. Explicit elements that escape it have $28$ and $36$ matrices (files \path{cert_D5_H3_order2_epsminus_nonmanin.csv} and \path{cert_D5_H3_order2_epsminus_fullcuspidal.csv}).
 \end{enumerate}
 All three statements also hold with $U$ replaced by $ST$.
 \end{theorem}
@@ -343,15 +344,15 @@ Each row gives a coefficient $w$ and a matrix $g = \begin{psmallmatrix} a & b \\
 \section{Data and code}\label{app:data}
 \begin{center}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.58\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
 \toprule
 File & Content \\
 \midrule
 \texttt{certificates/cert\_D5\_H2\_order2\_eps\{minus,plus\}.csv} & Theorem A \\
 \texttt{certificates/cert\_D5\_H12\_order3\_eps\{plus,minus\}.csv} & Theorem B \\
 \texttt{certificates/manin\_factor\_B\_H2.csv} & Theorem~\ref{thm:manin}(1) \\
-\texttt{certificates/cert\_D5\_H3\_order2\_epsminus\_\{nonmanin,fullcuspidal\}.csv} & Theorem~\ref{thm:manin}(3) \\
-\texttt{certificates/cert\_D\{2,3\}\_H\{3,4\}\_order2\_eps\{plus,minus\}.csv} & Table~\ref{tab:onsets}, $m = 2$ \\
+\texttt{certificates/\allowbreak cert\_D5\_H3\_order2\_\allowbreak epsminus\_\{nonmanin,\allowbreak fullcuspidal\}.csv} & Theorem~\ref{thm:manin}(3) \\
+\texttt{certificates/\allowbreak cert\_D\{2,3\}\_H\{3,4\}\_\allowbreak order2\_eps\{plus,minus\}.csv} & Table~\ref{tab:onsets}, $m = 2$ \\
 \texttt{verify\_all.py} & re-checks every certified claim \\
 \texttt{code/verify\_cert.py} & independent exact verifier \\
 \texttt{code/unimodular\_kernel\_search.py} & graph, pruning, nullities mod $p$ \\
