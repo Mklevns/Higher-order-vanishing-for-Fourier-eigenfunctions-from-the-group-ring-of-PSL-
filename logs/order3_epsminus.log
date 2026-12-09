@@ -1,0 +1,15 @@
+Field: Q(sqrt(5)) | Mode: order3 (6 conds/v) | eps=-1 | core-k=4
+----------------------------------------------------------------------------------
+H= 2.0 | |V|=    36 | |E|=     79 | core=     39 | nullity=0/0 (build 0.00s, solve 0.00s)
+H= 3.0 | |V|=   136 | |E|=    387 | core=    237 | nullity=0/0 (build 0.00s, solve 0.01s)
+H= 4.0 | |V|=   436 | |E|=   1151 | core=    509 | nullity=0/0 (build 0.01s, solve 0.03s)
+H= 5.0 | |V|=  1016 | |E|=   3073 | core=   1869 | nullity=0/0 (build 0.03s, solve 0.05s)
+H= 6.0 | |V|=  1928 | |E|=   6125 | core=   3949 | nullity=0/0 (build 0.05s, solve 0.07s)
+H= 7.0 | |V|=  3676 | |E|=  12387 | core=   8703 | nullity=0/0 (build 0.13s, solve 0.18s)
+H= 8.0 | |V|=  6016 | |E|=  19887 | core=  13051 | nullity=0/0 (build 0.21s, solve 0.25s)
+H= 9.0 | |V|=  9952 | |E|=  31861 | core=  20039 | nullity=0/0 (build 0.31s, solve 0.65s)
+H=10.0 | |V|= 15040 | |E|=  48293 | core=  29971 | nullity=0/0 (build 0.46s, solve 1.02s)
+H=11.0 | |V|= 22136 | |E|=  69997 | core=  42075 | nullity=0/0 (build 0.70s, solve 1.72s)
+H=12.0 | |V|= 30904 | |E|= 101747 | core=  64665 | nullity=284/284 (build 1.09s, solve 13.26s)
+H=13.0 | |V|= 42888 | |E|= 140983 | core=  89769 | nullity=792/792 (build 1.27s, solve 31.68s)
+H=14.0 | |V|= 57412 | |E|= 188931 | core= 121465 | nullity=1528/1528 (build 1.82s, solve 56.11s)

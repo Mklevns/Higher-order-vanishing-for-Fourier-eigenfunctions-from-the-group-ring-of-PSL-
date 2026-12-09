@@ -1,0 +1,17 @@
+﻿Field: Q(sqrt(5)) | Mode: order4 (10 conds/v) | eps=+1 | core-k=5
+----------------------------------------------------------------------------------
+H= 4.0 | |V|=   436 | |E|=   1151 | core=      0 | nullity=0 (build 0.01s, prune 0.024s)
+H= 6.0 | |V|=  1928 | |E|=   6125 | core=      0 | nullity=0 (build 0.05s, prune 0.289s)
+H= 8.0 | |V|=  6016 | |E|=  19887 | core=      0 | nullity=0 (build 0.13s, prune 1.239s)
+H=10.0 | |V|= 15040 | |E|=  48293 | core=      0 | nullity=0 (build 0.32s, prune 3.074s)
+H=12.0 | |V|= 30904 | |E|= 101747 | core=      0 | nullity=0 (build 0.79s, prune 7.566s)
+H=14.0 | |V|= 57412 | |E|= 188931 | core=      0 | nullity=0 (build 1.50s, prune 13.847s)
+H=16.0 | |V|= 97340 | |E|= 321927 | core=      0 | nullity=0 (build 2.34s, prune 23.930s)
+H=18.0 | |V|=155728 | |E|= 523745 | core=      0 | nullity=0 (build 3.84s, prune 43.081s)
+H=20.0 | |V|=237024 | |E|= 788473 | core=      0 | nullity=0 (build 6.33s, prune 64.495s)
+H=22.0 | |V|=346700 | |E|=1148765 | core=      0 | nullity=0 (build 9.26s, prune 95.543s)
+H=24.0 | |V|=492832 | |E|=1631129 | core=      0 | nullity=0 (build 13.70s, prune 145.563s)
+H=26.0 | |V|=676840 | |E|=2240097 | core=      0 | nullity=0 (build 19.88s, prune 193.525s)
+H=28.0 | |V|=910972 | |E|=3015209 | core=      0 | nullity=0 (build 26.53s, prune 266.212s)
+H=30.0 | |V|=1198480 | |E|=3987207 | core=      0 | nullity=0 (build 37.07s, prune 349.310s)
+H=32.0 | |V|=1551564 | |E|=5168511 | core=      0 | nullity=0 (build 45.91s, prune 462.324s)

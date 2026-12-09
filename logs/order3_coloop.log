@@ -1,0 +1,9 @@
+Field: Q(sqrt(5)) | Mode: order3 (6 conds/v) | eps=+1 | core-k=4
+----------------------------------------------------------------------------------
+H= 2.0 | |V|=    36 | |E|=     79 | core=      0 | nullity=0 (build 0.00s, prune 0.001s)
+H= 3.0 | |V|=   136 | |E|=    387 | core=      0 | nullity=0 (build 0.00s, prune 0.018s)
+H= 4.0 | |V|=   436 | |E|=   1151 | core=      0 | nullity=0 (build 0.01s, prune 0.063s)
+H= 5.0 | |V|=  1016 | |E|=   3073 | core=      0 | nullity=0 (build 0.02s, prune 0.196s)
+H= 6.0 | |V|=  1928 | |E|=   6125 | core=      0 | nullity=0 (build 0.04s, prune 0.512s)
+H= 7.0 | |V|=  3676 | |E|=  12387 | core=      0 | nullity=0 (build 0.09s, prune 1.531s)
+H= 8.0 | |V|=  6016 | |E|=  19887 | core=   1553 | nullity=0/0 (build 0.18s, solve 0.06s)
