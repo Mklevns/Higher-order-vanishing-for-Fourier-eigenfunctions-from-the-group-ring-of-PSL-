@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 title: "Higher-order vanishing for Fourier eigenfunctions from the group ring of PSL2(Z[phi]): code and certificates"
 authors:
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
+  - family-names: "Evans"
+    given-names: "Michael"
+    affiliation: "Walla Walla Community College"
 version: "1.0.0"
 date-released: 2026-12-09
 repository-code: "https://github.com/Mklevns/Higher-order-vanishing-for-Fourier-eigenfunctions-from-the-group-ring-of-PSL-"
