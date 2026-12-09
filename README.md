@@ -53,6 +53,7 @@ This takes a few minutes. It checks the following:
 - **The 12-term factorization** X₋ = (1 − S)(1 + U + U²)B and the symmetries of the certificates (`paper_check.py`).
 - **Non-membership in the ideal**, by reduction to PSL₂(𝔽ₚ) with exact integer ranks (`manin_check.py`, `wplus_check.py`, `escape_dim_exact.py`).
 - **That the icosian lattice with q = (2φ/√5)·nrd is E8**, and that q takes values in 2𝔡⁻¹ (`icosian_e8_check.py`).
+- **The exact dimensions of the H = 3 second-order solution spaces over ℚ**: 30 for ε = −1 and 32 for ε = +1 (`exact_nullity.py`).
 - **That exactly 15 of the 30 H = 3 dimensions escape the ideal**, by explicit factorizations of the other 15 (`check_trapped_factor.py`) and by a modular-symbol boundary map (`modular_symbol_dimension.py`).
 - **The cuspidal-invertibility computations in the Questions section**: the p = 11 kernel comparison (`check_cusp11.py`), the counterexamples at the primes 2 and √5 (`check_small_prime_cuspidal.py`, `check_small_prime_rank.py`), and invertibility at all 99 odd unramified primes of norm ≤ 529, on all 6,344 cuspidal constituents (`cuspidal_order_sweep.py`, one determinant per torus-character order; log in `logs/cuspidal_order_norm529.txt`), cross-checked by a direct rank computation up to norm 169 (`check_cuspidal_sweep.py`, `check_cuspidal_ideal.py`).
 
