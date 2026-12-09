@@ -24,6 +24,7 @@ certificates/   exact integer certificates (CSV)
 code/           search, extraction, verification and analysis scripts
 logs/           output of the runs behind the tables in the paper
 docs/           proof_explanation.md: a plain-English companion to the proofs
+lean/           Lean 4 proofs of the finite checks (see lean/README.md)
 verify_all.py   re-checks every certified claim
 ```
 
@@ -50,6 +51,19 @@ This takes a few minutes. It checks the following:
 - **The 12-term factorization** X₋ = (1 − S)(1 + U + U²)B and the symmetries of the certificates (`paper_check.py`).
 - **Non-membership in the ideal**, by reduction to PSL₂(𝔽ₚ) with exact integer ranks (`manin_check.py`, `wplus_check.py`, `escape_dim_exact.py`).
 - **That the icosian lattice with q = (2φ/√5)·nrd is E8**, and that q takes values in 2𝔡⁻¹ (`icosian_e8_check.py`).
+- **That exactly 15 of the 30 H = 3 dimensions escape the ideal**, by explicit factorizations of the other 15 (`check_trapped_factor.py`) and by a modular-symbol boundary map (`modular_symbol_dimension.py`).
+- **The cuspidal-invertibility computations in the Questions section**: the p = 11 kernel comparison (`check_cusp11.py`), the counterexamples at the primes 2 and √5 (`check_small_prime_cuspidal.py`, `check_small_prime_rank.py`), and invertibility at all 35 odd unramified primes of norm ≤ 169 (`check_cuspidal_sweep.py`, `check_cuspidal_ideal.py`).
+
+## Lean proofs
+
+Theorems A and B, the 12-term factorization and the E8 Gram matrix are also proved in Lean 4 (no Mathlib). The Lean kernel evaluates every check, and the proofs use only Lean's standard axioms. See [`lean/README.md`](lean/README.md) for what is and is not formalized.
+
+```
+cd lean
+lake build                      # about a minute
+lake build Unimodular.Order3Plus    # H = 12 certificates: ~8 and ~35 minutes, 20-25 GB of memory each;
+lake build Unimodular.Order3Minus   # build them one at a time
+```
 
 ## Reproducing the nonexistence computations
 
@@ -73,7 +87,7 @@ To extract a new certificate, use, for example, `python -u cert_extract.py --D 5
 
 ## Acknowledgements
 
-The computations, verification code and much of the writing were developed with the assistance of Claude, an AI model made by Anthropic, through Claude Code. Every certified claim can be re-checked independently with `verify_all.py`.
+The cuspidal-invertibility results in the Questions section, the exact escaping dimension and `lean/extra/Cuspidal11.lean` were contributed separately; each has an independent check in `code/`. The computations, verification code and much of the writing were developed with the assistance of Claude, an AI model made by Anthropic, through Claude Code. Every certified claim can be re-checked independently with `verify_all.py`.
 
 ## License
 

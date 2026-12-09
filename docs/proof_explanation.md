@@ -108,7 +108,9 @@ PSL₂(ℤ) sits inside PSL₂(O) and has the relations S² = U³ = 1, where U =
 - **(3)** The 28- and 36-matrix elements at H = 3 escape (`manin_check.py`).
 - **(3)** At H = 3, an exact rational basis of the 30-dimensional space shows that **at least 15** of its dimensions escape (`escape_dim_exact.py`).
 
-Finite quotients can only show escape, never membership. So "exactly 15" remains open.
+Finite quotients can only show escape, never membership. The matching bound comes from two other directions:
+- **Explicit factorizations.** A 15-dimensional subspace has a basis whose elements each factor as (1 − S)(1 + U + U²)B with an explicit B, checked exactly (`check_trapped_factor.py`). So at least 15 dimensions are trapped, and with 30 in total, **exactly 15 escape**.
+- **A boundary map.** Write each group element as g = h·r, with h in PSL₂(ℤ) and r a fixed representative of its coset, and send g to the pair of cusps h⁻¹∞ and h⁻¹0, labelled by r. PSL₂(ℤ) moves the oriented edges of the Farey tessellation around simply transitively, and that tessellation has no holes. So the elements with zero boundary are exactly the ones built from the relations 1 + S and 1 + U + U². On the 30-dimensional space this map has rank exactly 15 (`modular_symbol_dimension.py`).
 
 **U versus ST.** Conjugation by J = diag(−1, 1) is a ring automorphism θ of R with θ(S) = S and θ(ST) = U. Every element in the paper satisfies θ(X) = X. So membership statements about X transfer between the two choices, and for ε = −1 so do statements about W, because θ(W₋) − W₋ lies in (1 + S)R. For ε = +1 that transfer fails, so W₊ was checked separately with both U and ST.
 
@@ -125,8 +127,8 @@ Finite quotients can only show escape, never membership. So "exactly 15" remains
 | Theorem C: no fourth order for H ≤ 32 | **Proof.** Coloop pruning deletes the whole graph. |
 | Conjecture 1.1: no fourth order at all | Open. Supported by the pruning dynamics. |
 | Theorem 5.1 (1) and (2), and the 28/36-matrix escapes | **Proof.** Explicit identity; exact ranks in finite quotients. |
-| At least 15 of the 30 H = 3 dimensions escape | **Proof.** |
-| Exactly 15 escape | Open. |
+| Exactly 15 of the 30 H = 3 dimensions escape | **Proof.** Two independent ways (explicit factorizations; boundary map). |
+| The 36-matrix element is invertible on every cuspidal representation at every odd unramified prime | Open. True for all 35 such primes of norm ≤ 169; false at 2 and √5. |
 | Onsets for ℚ(√2) and ℚ(√3) at m ≥ 3 | Computed for ε = +1 only. |
 
-Every row marked **Proof** is re-checked by `python verify_all.py`, except the nonexistence runs. The nonexistence runs (Theorems B and C) are reproduced with the commands in the README, and their outputs are in `logs/`.
+Every row marked **Proof** is re-checked by `python verify_all.py`, except the nonexistence runs. Theorems A and B, the factorization in Theorem 5.1(1) and the E8 Gram matrix are also proved in Lean 4 (`lean/`). The nonexistence runs (Theorems B and C) are reproduced with the commands in the README, and their outputs are in `logs/`.

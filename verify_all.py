@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-check every certified claim of the paper from the shipped data. Exits nonzero if any check fails.
 
-Fast checks only (a few minutes). The nonexistence computations (nullity 0 mod p, coloop pruning up to H = 32)
+Fast checks only (a few minutes; the Lean proofs are built separately, see lean/README.md). The nonexistence computations (nullity 0 mod p, coloop pruning up to H = 32)
 are re-run with the commands listed in README.md; their outputs are in logs/.
 """
 import os
@@ -47,6 +47,22 @@ run([CODE / "escape_dim_exact.py"], ["exact nullity over Q = 30", "escaping dime
 
 print("\n== 4. The icosian lattice is E8 (Proposition 2.4) ==")
 run([CODE / "icosian_e8_check.py"], ["=>  E8"])
+
+print("\n== 5. Exactly 15 of the 30 H = 3 dimensions escape (Theorem 5.1(3)) ==")
+run([CODE / "modular_symbol_dimension.py"], ["escaping=15, trapped=15"])
+run([CODE / "check_trapped_factor.py"], ["trapped >= 15 constructively"])
+
+print("\n== 6. Cuspidal invertibility (Questions section) ==")
+run([CODE / "check_cusp11.py", ROOT / "lean" / "extra" / "Cuspidal11.lean"],
+    ["rank rho(B) = 8  rank rho(A) = 8  rank of [B;A] (= rank B*B + A*A) = 10  rank rho(W36) = 10"])
+run([CODE / "check_small_prime_cuspidal.py"], ["prime 5 class label 0"])
+run([CODE / "check_small_prime_rank.py"], ["p = 5, deg 4: irreducible, cuspidal; rank rho(W) = 3 of 4"])
+out = run([CODE / "check_cuspidal_sweep.py", 3, 7, 11, 13, 19, 29, 31, 41, 59, 61, 71, 79, 89, 101, 109, 131, 139, 149, 151], [])
+if out.count("[]") != 35:
+    failures.append("check_cuspidal_sweep.py: expected 35 prime ideals with no rank defect")
+    print(f"FAIL  sweep: {out.count('[]')} of 35 ideals certified")
+run([CODE / "check_cuspidal_ideal.py", 3, 5, 11],
+    ["phi -> (3, 0): rank of W Q[G] + J = 56 of 60", "phi -> (8, 0): rank of W Q[G] + J = 660 of 660"])
 
 print("\n" + ("ALL CHECKS PASSED" if not failures else f"{len(failures)} CHECK(S) FAILED"))
 sys.exit(1 if failures else 0)

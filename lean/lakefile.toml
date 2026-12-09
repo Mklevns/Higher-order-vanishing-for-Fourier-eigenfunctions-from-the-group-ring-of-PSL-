@@ -1,0 +1,8 @@
+name = "unimodular"
+version = "1.0.0"
+defaultTargets = ["Unimodular"]
+
+[[lean_lib]]
+name = "Unimodular"
+
+# The two H = 12 third-order certificates are large; build them with `lake build Unimodular.Order3`.
