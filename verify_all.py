@@ -51,6 +51,7 @@ run([CODE / "icosian_e8_check.py"], ["=>  E8"])
 print("\n== 5. Exactly 15 of the 30 H = 3 dimensions escape (Theorem 5.1(3)) ==")
 run([CODE / "modular_symbol_dimension.py"], ["escaping=15, trapped=15"])
 run([CODE / "check_trapped_factor.py"], ["trapped >= 15 constructively"])
+run([CODE / "exact_nullity.py", 3], ["eps=-1: core 363 edges, exact rank 333, exact nullity over Q = 30", "eps=+1: core 363 edges, exact rank 331, exact nullity over Q = 32"])
 
 print("\n== 6. Cuspidal invertibility (Questions section) ==")
 run([CODE / "check_cusp11.py", ROOT / "lean" / "extra" / "Cuspidal11.lean"],
