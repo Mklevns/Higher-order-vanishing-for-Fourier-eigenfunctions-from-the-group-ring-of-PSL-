@@ -317,7 +317,7 @@ Can the eigenfunctions of Theorem~\ref{thm:lift} with $m = 2$ be combined to sat
 \end{question}
 
 \section*{Acknowledgements}
-The computations, the verification code and much of the writing were developed with the assistance of Claude, an AI model made by Anthropic, used through Claude Code. The author is responsible for the content. [Describe here how you checked the results.] Every certificate is verified by an independent exact-arithmetic checker included with the data.
+The computations, the verification code and much of the writing were developed with the assistance of Claude, an AI model made by Anthropic, used through Claude Code. The author is responsible for the content. The repository verifies its existence claims by checking explicit integer certificates. An independent Python checker confirms that every matrix has determinant one, that each certificate has the required symmetry under \(S\), and that every moment required for its claimed vanishing order is exactly zero. For nonexistence within a stated height bound, the code either eliminates every possible support edge by exact pruning or proves that the constraint matrix has full column rank modulo a prime, which implies full rank over \(\mathbb Q\). These checks establish that third-order solutions first occur at \(H=12\) and that no fourth-order solution exists for \(H\le32\). Fourth-order nonexistence at arbitrary height remains a conjecture.
 
 \begin{thebibliography}{99}
 \bibitem{CohnElkies} H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings~I}, Ann.\ of Math.\ \textbf{157} (2003), 689--714.
