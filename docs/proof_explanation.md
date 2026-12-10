@@ -93,7 +93,7 @@ Boxes are nested, since a solution in a small box is also a solution in every la
 
 **Theorem C (fourth order).** At H = 32 coloop pruning deletes all 5.17 million edges, so the only solution is 0. Every smaller box sits inside this one. The pruning never looks at ε, so the result holds for both parities. As an independent check, the system on the 5-core has full rank mod p at every H ≤ 24.
 
-**Why we conjecture there is nothing at order 4 at all.** Every finite element lies in some box. So "pruning empties the graph for every H" is *equivalent* to I(N)⁴R ∩ (1 ± S)R = 0 (Conjecture 1.1). The pruning runs from the outside in. A vertex of height h = n₁n₂ sees few β-points, because its β-rectangle has area of order H²/h, and the highest vertices die first. Each removed vertex has a "killer" at least 1.22 times higher, and every killer has height at least h/2.04. A *band lemma* along those lines, plus a finite check at the cusp vertices, would prove the conjecture.
+**Theorem D (fourth order exists after all; due to Gemini Neon).** Version 1.1 of the paper conjectured that there is nothing at order 4 for any H, based on the pruning dynamics: the pruning runs from the outside in, a vertex of height h = n₁n₂ sees few β-points, and the highest vertices die first. That conjecture is false. Take the vertices of height h ≤ 100 in the H-box and keep the 11-core of the graph they span. At H = 86 this has 62,880 vertices and 629,413 edges. Each edge is one unknown and each vertex gives 10 equations, so there are 629,413 − 628,800 = 613 more unknowns than equations, and at least 613 independent solutions exist. At H = 83 and 85 the plain count is negative, but the graph is symmetric under Galois conjugation σ, under θ(g) = JgJ, and under g ↦ gS. These three commuting involutions act on the unknowns and on the equations compatibly, so the count can be done separately in each of the 8 symmetry types. For ε = −1 one type has 7 more unknowns than equations at H = 83; for ε = +1 one type has 99 more at H = 85. No explicit fourth-order element has been written down. The edge lists are in `certificates/order4/`, and two independent checkers recompute every count from them. Together with Theorem C, the threshold lies in [33, 83] for ε = −1 and [33, 85] for ε = +1. (Pruning only a subgraph says nothing about the whole box, so 33 is the best lower bound.)
 
 ---
 
@@ -125,10 +125,11 @@ Finite quotients can only show escape, never membership. The matching bound come
 | Theorem B: no third order for H ≤ 11; existence at H = 12 | **Proof.** Exact pruning and full rank mod p; explicit verified certificates. |
 | Dimension of the H = 12 solution space (270 / 284) | **Upper bound only** (nullity mod p). |
 | Theorem C: no fourth order for H ≤ 32 | **Proof.** Coloop pruning deletes the whole graph. |
-| Conjecture 1.1: no fourth order at all | Open. Supported by the pruning dynamics. |
+| Theorem D: fourth order exists at H = 83 (ε = −1), 85 (ε = +1), and with dimension ≥ 613 at H = 86 | **Proof.** Exact dimension count on explicit edge lists, refined by a (ℤ/2)³ symmetry; two independent checkers. No explicit element. |
+| Conjecture 1.1 of version 1.1: no fourth order at all | **False** (Theorem D). |
 | Theorem 5.1 (1) and (2), and the 28/36-matrix escapes | **Proof.** Explicit identity; exact ranks in finite quotients. |
 | Exactly 15 of the 30 H = 3 dimensions escape | **Proof.** Two independent ways (explicit factorizations; boundary map). |
-| The 36-matrix element is invertible on every cuspidal representation at every odd unramified prime | Open. True for all 99 such primes of norm ≤ 529; false at 2 and √5. |
+| The 36-matrix element is invertible on every cuspidal representation at every odd unramified prime | Open. True for all 220 such primes of norm ≤ 1399 and the inert primes of norm 1849, 2209, 2809; false at 2 and √5. Determinant norms are always divisible by the residue characteristic (`docs/question63_notes.md`). |
 | Onsets for ℚ(√2) and ℚ(√3) at m ≥ 3 | Computed for ε = +1 only. |
 
 Every row marked **Proof** is re-checked by `python verify_all.py`, except the nonexistence runs. Theorems A and B, the factorization in Theorem 5.1(1) and the E8 Gram matrix are also proved in Lean 4 (`lean/`). The nonexistence runs (Theorems B and C) are reproduced with the commands in the README, and their outputs are in `logs/`.

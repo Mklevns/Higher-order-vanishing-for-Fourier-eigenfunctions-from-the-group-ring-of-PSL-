@@ -1,7 +1,7 @@
 {
   "title": "Higher-order vanishing for Fourier eigenfunctions from the group ring of PSL2(Z[phi]): code and certificates",
   "upload_type": "software",
-  "description": "<p>Exact certificates, code and Lean 4 proofs for higher-order Fourier eigenfunctions from the group ring of PSL<sub>2</sub>(Z[&phi;]), extending Radchenko&ndash;Stoller. Second-order elements exist at box height H = 2; third-order elements first appear at H = 12; there are no fourth-order elements for H &le; 32. Every claim is verified in exact arithmetic (<code>verify_all.py</code>), and the certificates of the existence theorems are also proved in Lean 4.</p><p>Code is licensed under MIT; data, paper and documentation under CC BY 4.0 (see LICENSE and LICENSE-DATA in the archive).</p>",
+  "description": "<p>Exact certificates, code and Lean 4 proofs for higher-order Fourier eigenfunctions from the group ring of PSL<sub>2</sub>(Z[&phi;]), extending Radchenko&ndash;Stoller. Second-order elements exist at box height H = 2; third-order elements first appear at H = 12; there are no fourth-order elements for H &le; 32, but they exist at H = 86 for both signs (H = 83 for &epsilon; = &minus;1, H = 85 for &epsilon; = +1; Theorem D, due to Gemini Neon, proved by an exactly verified dimension count). Every claim is verified in exact arithmetic (<code>verify_all.py</code>), and the second- and third-order certificates are also proved in Lean 4.</p><p>Code is licensed under MIT; data, paper and documentation under CC BY 4.0 (see LICENSE and LICENSE-DATA in the archive).</p>",
   "creators": [
     {
       "name": "Evans, Michael",

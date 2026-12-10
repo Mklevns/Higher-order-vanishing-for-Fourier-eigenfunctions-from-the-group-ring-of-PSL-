@@ -2,7 +2,7 @@
 """Re-check every certified claim of the paper from the shipped data. Exits nonzero if any check fails.
 
 Fast checks only (a few minutes; the Lean proofs are built separately, see lean/README.md). The nonexistence computations (nullity 0 mod p, coloop pruning up to H = 32)
-are re-run with the commands listed in README.md; their outputs are in logs/.
+and the construction of the fourth-order edge lists (cert_order4_counting.py) are re-run with the commands listed in README.md; their outputs are in logs/.
 """
 import os
 import re
@@ -71,6 +71,52 @@ final = {tuple(r[:4]): r[5] for r in rows}
 if rows != logged or len(final) != 644 or "0" in final.values():
     failures.append("cuspidal_order_sweep.py: expected 644 nonzero witnesses matching logs/cuspidal_order_norm529.txt")
     print(f"FAIL  order sweep: {len(final)} witnesses, matches log: {rows == logged}")
+
+CUSP36 = CERTS / "cert_D5_H3_order2_epsminus_fullcuspidal.csv"
+CUSP28 = CERTS / "cert_D5_H3_order2_epsminus_nonmanin.csv"
+run([CODE / "question63_kernels.py", CUSP36], ["check: kernel sum 0", "character exponent 2"])
+run([CODE / "question63_structure.py", CUSP36, CUSP28],
+    ["augmentation 4 verified moment triples 20", "shared tags 18", "boundary supports 46 36 shared entries 36"])
+exact = run([CODE / "question63_exact.py", CUSP36], [])
+import json
+logged = [json.loads(l) for l in (ROOT / "logs" / "question63_small_exact.jsonl").read_text().splitlines() if l.strip()]
+fresh = [json.loads(l) for l in exact.splitlines() if l.startswith("{")]
+factors_ok = all(abs(r["norm"]) == __import__("math").prod(f["factor"] ** f["exponent"] for f in r["norm_factors"]) for r in logged)
+if fresh != [{k: v for k, v in r.items() if k != "norm_factors"} for r in logged] or len(fresh) != 41 or not factors_ok         or any(r["norm"] == 0 for r in fresh):
+    failures.append("question63_exact.py: output differs from logs/question63_small_exact.jsonl")
+    print("FAIL  exact characteristic polynomials")
+else:
+    print("PASS  exact characteristic polynomials: 41 records match logs/question63_small_exact.jsonl, all determinants nonzero")
+run([CODE / "question63_operator_checks.py", CUSP36],
+    ["minimal polynomial degree 10", "U commutator witness", "trivial-torus column-sum identity verified at all small norms"])
+# Extended sweep 529 < N(p) <= 1399 plus inert norms 1849, 2209, 2809: the full rerun takes ~45 minutes
+# (command in docs/question63_notes.md); here we check the log's coverage and recompute two primes.
+import sympy
+ext = [l.split() for l in (ROOT / "logs" / "cuspidal_order_norm1399.txt").read_text().splitlines() if l.strip()]
+ideals = {}
+for p, q, root, order, aux, res in ext:
+    ideals.setdefault((int(p), int(q), int(root)), set()).add(int(order))
+expected = {(p, p, r) for p in sympy.primerange(530, 1400) if pow(5, (p - 1) // 2, p) == 1
+            for r in range(p) if (r * r - r - 1) % p == 0} | {(p, p * p, p) for p in (37, 43, 47, 53)}
+covered = set(ideals) == expected and all(
+    o == {d for d in sympy.divisors((q + 1) // 2) if d > 1} for (p, q, r), o in ideals.items())
+constituents = sum(sum(sympy.totient(d) // 2 for d in o if d > 2) + 2 * (2 in o) for o in ideals.values())
+sample = run([CODE / "cuspidal_order_sweep.py", 541, 569], [])
+if not covered or len(ext) != 1004 or constituents != 30982 or any(r[5] == "0" for r in ext) \
+        or [l.split() for l in sample.splitlines() if l.strip()] != [r for r in ext if r[0] in ("541", "569")]:
+    failures.append("logs/cuspidal_order_norm1399.txt: coverage or recomputation mismatch")
+    print("FAIL  extended sweep log")
+else:
+    print("PASS  extended sweep log: 124 prime ideals, 1004 witnesses, 30982 constituents; 541, 569 recomputed")
+
+print("\n== 7. Fourth-order existence by counting (Theorem D) ==")
+O4 = CERTS / "order4"
+for H, exp, contrib in [(83, ["chi1m=7"], "nullity >= +7"),
+                        (85, ["chi0p=99", "chi1m=132"], "nullity >= +132"),
+                        (86, ["raw=613"], "Raw bound |E| - 10|V| = +613")]:
+    f = O4 / f"cert_D5_H{H}_order4_counting_edges.csv.gz"
+    run([CODE / "verify_counting_cert.py", f, H, *exp], ["PASS"])
+    run([CODE / "cert_order4_counting.py", "--verify", f, "--H", H], [contrib, "verification PASSED"])
 
 print("\n" + ("ALL CHECKS PASSED" if not failures else f"{len(failures)} CHECK(S) FAILED"))
 sys.exit(1 if failures else 0)

@@ -1,0 +1,99 @@
+{
+  "field": "Q(sqrt(5))",
+  "order_m": 4,
+  "H": 83,
+  "num_vertices": 52840,
+  "num_edges": 527229,
+  "raw_equations_upper_bound": 528400,
+  "raw_nullity_lower_bound": -1171,
+  "best_isotypic_eps_plus": {
+    "chi": 0,
+    "label": "chi0 (+,+,+) [sigma-even, theta-even, R_S-even]",
+    "E_chi": 66055,
+    "R_chi": 66080,
+    "nullity_lower_bound": -25
+  },
+  "best_isotypic_eps_minus": {
+    "chi": 1,
+    "label": "chi1 (-,+,+) [sigma-odd,  theta-even, R_S-even]",
+    "E_chi": 65989,
+    "R_chi": 65982,
+    "nullity_lower_bound": 7
+  },
+  "isotypic_table": [
+    {
+      "chi": 0,
+      "label": "chi0 (+,+,+) [sigma-even, theta-even, R_S-even]",
+      "R_chi": 66080,
+      "E_chi_eps_plus": 66055,
+      "E_chi_eps_minus": 65822,
+      "nullity_lb_eps_plus": -25,
+      "nullity_lb_eps_minus": -258
+    },
+    {
+      "chi": 1,
+      "label": "chi1 (-,+,+) [sigma-odd,  theta-even, R_S-even]",
+      "R_chi": 65982,
+      "E_chi_eps_plus": 65758,
+      "E_chi_eps_minus": 65989,
+      "nullity_lb_eps_plus": -224,
+      "nullity_lb_eps_minus": 7
+    },
+    {
+      "chi": 2,
+      "label": "chi2 (+,-,+) [sigma-even, theta-odd,  R_S-even]",
+      "R_chi": 66060,
+      "E_chi_eps_plus": 65865,
+      "E_chi_eps_minus": 65951,
+      "nullity_lb_eps_plus": -195,
+      "nullity_lb_eps_minus": -109
+    },
+    {
+      "chi": 3,
+      "label": "chi3 (-,-,+) [sigma-odd,  theta-odd,  R_S-even]",
+      "R_chi": 66078,
+      "E_chi_eps_plus": 65937,
+      "E_chi_eps_minus": 65852,
+      "nullity_lb_eps_plus": -141,
+      "nullity_lb_eps_minus": -226
+    },
+    {
+      "chi": 4,
+      "label": "chi4 (+,+,-) [sigma-even, theta-even, R_S-odd ]",
+      "R_chi": 66066,
+      "E_chi_eps_plus": 65882,
+      "E_chi_eps_minus": 65965,
+      "nullity_lb_eps_plus": -184,
+      "nullity_lb_eps_minus": -101
+    },
+    {
+      "chi": 5,
+      "label": "chi5 (-,+,-) [sigma-odd,  theta-even, R_S-odd ]",
+      "R_chi": 66034,
+      "E_chi_eps_plus": 65929,
+      "E_chi_eps_minus": 65848,
+      "nullity_lb_eps_plus": -105,
+      "nullity_lb_eps_minus": -186
+    },
+    {
+      "chi": 6,
+      "label": "chi6 (+,-,-) [sigma-even, theta-odd,  R_S-odd ]",
+      "R_chi": 66074,
+      "E_chi_eps_plus": 65891,
+      "E_chi_eps_minus": 65955,
+      "nullity_lb_eps_plus": -183,
+      "nullity_lb_eps_minus": -119
+    },
+    {
+      "chi": 7,
+      "label": "chi7 (-,-,-) [sigma-odd,  theta-odd,  R_S-odd ]",
+      "R_chi": 66026,
+      "E_chi_eps_plus": 65912,
+      "E_chi_eps_minus": 65847,
+      "nullity_lb_eps_plus": -114,
+      "nullity_lb_eps_minus": -179
+    }
+  ],
+  "t_cutoff": 100.0,
+  "kcore": 11
+}
