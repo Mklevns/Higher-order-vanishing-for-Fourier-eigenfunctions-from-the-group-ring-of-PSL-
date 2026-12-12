@@ -100,4 +100,4 @@ The code is under the MIT License ([`LICENSE`](LICENSE)). The certificates, logs
 
 ## Citation
 
-Cite the archived software as: Michael Evans, *Higher-order vanishing for Fourier eigenfunctions from the group ring of PSL2(Z[phi]): code and certificates*, Zenodo, [doi:10.5281/zenodo.25025320](https://doi.org/10.5281/zenodo.25025320). That DOI always resolves to the latest version; the current version, 1.2.0, is [doi:10.5281/zenodo.25033684](https://doi.org/10.5281/zenodo.25033684). See also [`CITATION.cff`](CITATION.cff).
+Cite the archived software as: Michael Evans, *Higher-order vanishing for Fourier eigenfunctions from the group ring of PSL2(Z[phi]): code and certificates*, Zenodo, [doi:10.5281/zenodo.25025320](https://doi.org/10.5281/zenodo.25025320). That DOI always resolves to the latest version. The current version is 1.2.1, which corrects the wording of three claims in the paper and in `docs/proof_explanation.md` (see the release notes); version 1.2.0 is [doi:10.5281/zenodo.25033684](https://doi.org/10.5281/zenodo.25033684). See also [`CITATION.cff`](CITATION.cff).

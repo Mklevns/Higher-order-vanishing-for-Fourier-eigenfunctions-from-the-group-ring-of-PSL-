@@ -5,9 +5,9 @@ authors:
   - family-names: "Evans"
     given-names: "Michael"
     affiliation: "Walla Walla Community College"
-version: "1.2.0"
+version: "1.2.1"
 doi: 10.5281/zenodo.25025320
-date-released: 2026-12-09
+date-released: 2026-12-12
 repository-code: "https://github.com/Mklevns/Higher-order-vanishing-for-Fourier-eigenfunctions-from-the-group-ring-of-PSL-"
 license:
   - MIT
