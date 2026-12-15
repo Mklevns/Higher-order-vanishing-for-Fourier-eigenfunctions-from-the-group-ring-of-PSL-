@@ -1,6 +1,8 @@
 """Sweep odd unramified prime ideals using nonzero modular determinants.
 Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 
 import itertools
 import sys

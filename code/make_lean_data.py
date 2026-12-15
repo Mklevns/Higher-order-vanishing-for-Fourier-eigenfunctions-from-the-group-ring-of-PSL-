@@ -4,6 +4,8 @@
 The Lean files contain the certificates verbatim (as integer lists); all checking is done in Lean.
 Usage: python code/make_lean_data.py
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import csv
 import itertools
 from fractions import Fraction

@@ -50,7 +50,7 @@ python verify_all.py
 
 This takes a few minutes. It checks the following:
 
-- **Every certificate**, using `code/verify_cert.py`, an exact-arithmetic checker that shares no code with the search. It checks that every matrix has determinant 1, that S·X = εX, and that every coset moment vanishes.
+- **Every certificate**, using `code/verify_cert.py`, an exact-arithmetic checker that shares no code with the search. It checks that every matrix has determinant 1 and entries in the stated H-box, that S·X = εX, and that every coset moment vanishes. Its checks raise explicit errors, so they also hold under `python -O`. The other scripts that check with `assert` refuse to run under `-O`.
 - **The 12-term factorization** X₋ = (1 − S)(1 + U + U²)B and the symmetries of the certificates (`paper_check.py`).
 - **Non-membership in the ideal**, by reduction to PSL₂(𝔽ₚ) with exact integer ranks (`manin_check.py`, `wplus_check.py`, `escape_dim_exact.py`).
 - **That the icosian lattice with q = (2φ/√5)·nrd is E8**, and that q takes values in 2𝔡⁻¹ (`icosian_e8_check.py`).

@@ -1,5 +1,7 @@
 # Independent exact check of lean/extra/Cuspidal11.lean: chi is irreducible, and the ranks 8, 8, 10, 10.
 # Usage: python code/check_cusp11.py lean/extra/Cuspidal11.lean
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import re, sys, itertools, flint
 src = open(sys.argv[1], encoding="utf-8").read()
 def rows(name):

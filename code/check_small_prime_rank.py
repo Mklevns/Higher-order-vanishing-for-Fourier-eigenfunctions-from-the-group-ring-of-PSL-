@@ -6,6 +6,8 @@ into PSL_2(F_q) = A_5 and check, for each cuspidal character chi used there:
   sum over the unipotent subgroup U of chi is 0 (no U-fixed vectors: cuspidal);
 then the exact rank of (left multiplication by W) restricted to the chi-isotypic part of Q(sqrt5)[G] is d * rank rho(W).
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import csv, itertools
 from pathlib import Path
 import sympy as sp

@@ -19,6 +19,7 @@ failures = []
 def run(args, must_contain):
     cmd = [sys.executable, *map(str, args)]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}  # piped output on Windows otherwise defaults to cp1252
+    env.pop("PYTHONOPTIMIZE", None)  # some scripts use assert; never let them run with asserts stripped
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=CODE, env=env)
     out = (r.stdout + r.stderr).strip()
     ok = r.returncode == 0 and all(s in out for s in must_contain)
@@ -31,10 +32,22 @@ def run(args, must_contain):
 
 
 print("== 1. Certificates (independent exact verifier) ==")
-for f in sorted(CERTS.glob("cert_D*_H*_order*_eps*.csv")):
-    m = re.match(r"cert_D(\d+)_H(\d+)_(order\d+)_eps(plus|minus)", f.name)
-    D, _, mode, sign = m.groups()
-    run([CODE / "verify_cert.py", f, "--D", D, "--mode", mode, "--eps", "1" if sign == "plus" else "-1"], ["VERIFIED"])
+EXPECTED_CERTS = {
+    "cert_D2_H3_order2_epsminus.csv", "cert_D2_H3_order2_epsplus.csv",
+    "cert_D3_H4_order2_epsminus.csv", "cert_D3_H4_order2_epsplus.csv",
+    "cert_D5_H2_order2_epsminus.csv", "cert_D5_H2_order2_epsplus.csv",
+    "cert_D5_H12_order3_epsminus.csv", "cert_D5_H12_order3_epsplus.csv",
+    "cert_D5_H3_order2_epsminus_fullcuspidal.csv", "cert_D5_H3_order2_epsminus_nonmanin.csv",
+}
+found = {f.name for f in CERTS.glob("cert_D*_H*_order*_eps*.csv")}
+if found != EXPECTED_CERTS:
+    failures.append("certificate set")
+    print(f"FAIL  certificate set: missing {sorted(EXPECTED_CERTS - found)}, unexpected {sorted(found - EXPECTED_CERTS)}")
+for name in sorted(EXPECTED_CERTS & found):
+    m = re.match(r"cert_D(\d+)_H(\d+)_(order\d+)_eps(plus|minus)", name)
+    D, H, mode, sign = m.groups()
+    run([CODE / "verify_cert.py", CERTS / name, "--D", D, "--mode", mode, "--eps", "1" if sign == "plus" else "-1", "--H", H],
+        ["VERIFIED", f"H = {H} box"])
 
 print("\n== 2. Manin factorization, symmetries (Theorem 5.1(1)) ==")
 run([CODE / "paper_check.py"], ["FOUND B with 12 terms", "VERIFIED"])

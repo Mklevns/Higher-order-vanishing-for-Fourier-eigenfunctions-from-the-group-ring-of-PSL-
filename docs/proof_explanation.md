@@ -76,7 +76,7 @@ A tempting shortcut is wrong. At third order there are 6 conditions per vertex, 
 
 **How each kind of claim is certified.**
 - **Nonexistence.** Either the pruning deletes every edge, or the pruned system has full rank modulo the prime p = 2⁶¹ − 1. An integer matrix with full rank mod p has a maximal minor that is nonzero mod p, hence a nonzero integer, so it has full rank over ℚ.
-- **Existence.** This always needs an explicit integer element; a positive nullity mod p proves nothing on its own. The independent checker `verify_cert.py` recomputes from the definitions that every matrix has determinant 1, that SX = εX, and that every moment vanishes.
+- **Existence.** This always needs an explicit integer element; a positive nullity mod p proves nothing on its own. The independent checker `verify_cert.py` recomputes from the definitions that every matrix has determinant 1 and lies in the H-box, that SX = εX, and that every moment vanishes.
 
 ---
 

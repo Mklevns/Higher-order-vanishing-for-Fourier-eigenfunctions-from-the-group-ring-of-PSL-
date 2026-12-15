@@ -39,6 +39,8 @@ Usage:
   # Independently verify an exported edge-list CSV/CSV.gz from scratch
   python3 cert_order4_counting.py --verify ../certificates/order4/cert_D5_H86_order4_counting_edges.csv.gz --H 86
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 
 import argparse
 import csv

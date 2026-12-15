@@ -2,6 +2,8 @@
 Run with rational primes as arguments. Output rows give p, q, root, order, auxiliary
 prime and determinant residue. In the inert case root=p denotes the basis element φ.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import argparse
 import csv
 import itertools

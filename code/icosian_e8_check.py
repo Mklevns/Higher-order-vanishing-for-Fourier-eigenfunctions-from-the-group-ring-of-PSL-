@@ -6,6 +6,8 @@ With the bilinear form B(x, y) = Tr_{K/Q}(mu * <x, y>), K = Q(sqrt5), the Gram m
 Even + unimodular + rank 8 + positive definite (mu is totally positive) => the lattice is E8.
 Also mu*sqrt(5)/2 = phi is a unit, so q(x) * sqrt(5)/2 = phi * nrd(x) lies in Z[phi], i.e. q(x) lies in 2*d^{-1}.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import itertools
 
 import flint

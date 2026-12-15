@@ -21,11 +21,23 @@ the automorphism tau_0 of N (sigma: eigenvalues 1, -1; theta: -1, -1; rho:
 trivial) followed by a translation, which is unipotent for the I(N)-adic
 filtration.  So the trace is sum_{k<=3} tr Sym^k(tau_0).
 
-Usage: python verify_counting_cert.py EDGES.csv.gz H [--expect KEY=VALUE ...]
+Every check raises an explicit error on failure (no assert statements), so
+the verdict does not depend on whether Python runs with -O.
+
+Usage: python verify_counting_cert.py EDGES.csv.gz H [KEY=VALUE ...]
 """
 import csv
 import gzip
 import sys
+
+
+class CheckFailed(Exception):
+    pass
+
+
+def require(cond, msg):
+    if not cond:
+        raise CheckFailed(msg)
 
 
 def mul(x, y):
@@ -87,27 +99,35 @@ def fiber_trace(s, t):
 
 
 def main():
+    try:
+        run()
+    except CheckFailed as e:
+        raise SystemExit(f"FAILED: {e}")
+
+
+def run():
     path, H = sys.argv[1], int(sys.argv[2])
     expect = dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a)
     opener = gzip.open if path.endswith(".gz") else open
     mats, keys, verts = [], set(), set()
     with opener(path, "rt", encoding="utf-8") as f:
         rd = csv.reader(f)
-        assert next(rd) == ["a0", "a1", "b0", "b1", "c0", "c1", "d0", "d1"]
+        require(next(rd, None) == ["a0", "a1", "b0", "b1", "c0", "c1", "d0", "d1"], "bad header")
         for row in rd:
             v = [int(x) for x in row]
             g = ((v[0], v[1]), (v[2], v[3]), (v[4], v[5]), (v[6], v[7]))
             a, b, c, d = g
             ad, bc = mul(a, d), mul(b, c)
-            assert (ad[0] - bc[0], ad[1] - bc[1]) == (1, 0), f"det != 1: {row}"
-            assert all(inbox(x, H) for x in g), f"outside box: {row}"
+            require((ad[0] - bc[0], ad[1] - bc[1]) == (1, 0), f"det != 1: {row}")
+            require(all(inbox(x, H) for x in g), f"outside box: {row}")
             k = edge_key(g)
-            assert k[0] != k[1], f"loop: {row}"
-            assert k not in keys, f"duplicate edge: {row}"
+            require(k[0] != k[1], f"loop: {row}")
+            require(k not in keys, f"duplicate edge: {row}")
             keys.add(k)
             verts.update(k)
             mats.append(g)
     nV, nE = len(verts), len(mats)
+    require(nE > 0, "no edges")
 
     taus = [(m & 1, (m >> 1) & 1, (m >> 2) & 1) for m in range(8)]
     trV = [0] * 8
@@ -116,12 +136,12 @@ def main():
         ft = fiber_trace(s, t)
         for v in verts:
             w = tau_row(v, s, t, r)
-            assert w in verts, "vertex set not A-stable"
+            require(w in verts, "vertex set not A-stable")
             if w == v:
                 trV[i] += ft
         for g in mats:
             h = tau_mat(g, s, t, r)
-            assert edge_key(h) in keys, "edge set not A-stable"
+            require(edge_key(h) in keys, "edge set not A-stable")
             if same_pm(h, g):
                 trE[1][i] += 1
                 trE[-1][i] += 1
@@ -139,20 +159,20 @@ def main():
     totV, totE = 0, {1: 0, -1: 0}
     for c in range(8):
         dV = sum(chi(c, i) * trV[i] for i in range(8))
-        assert dV % 8 == 0
+        require(dV % 8 == 0, f"vertex character sum for chi{c} not divisible by 8")
         dV //= 8
         totV += dV
         line = []
         for eps in (1, -1):
             dE = sum(chi(c, i) * trE[eps][i] for i in range(8))
-            assert dE % 8 == 0
+            require(dE % 8 == 0, f"edge character sum for chi{c}, eps={eps:+d} not divisible by 8")
             dE //= 8
             totE[eps] += dE
             best[(c, eps)] = dE - dV
             line.append(f"eps={eps:+d}: {dE} - {dV} = {dE - dV:+d}")
         sig = ["+-"[(c >> j) & 1] for j in range(3)]
         print(f"  chi{c} (sigma{sig[0]}, theta{sig[1]}, rho{sig[2]}): " + ";  ".join(line))
-    assert totV == 10 * nV and totE[1] == nE and totE[-1] == nE
+    require(totV == 10 * nV and totE[1] == nE and totE[-1] == nE, "isotypic dimensions do not add up")
     for eps in (1, -1):
         c = max(range(8), key=lambda c: best[(c, eps)])
         print(f"  best eps={eps:+d}: chi{c}, nullity >= {best[(c, eps)]:+d}")
@@ -161,7 +181,7 @@ def main():
             got = nE - 10 * nV
         else:  # e.g. chi1m = chi1, eps = -1
             got = best[(int(k[3]), 1 if k[4] == "p" else -1)]
-        assert got == int(v), f"expected {k}={v}, got {got}"
+        require(got == int(v), f"expected {k}={v}, got {got}")
     print("PASS")
 
 

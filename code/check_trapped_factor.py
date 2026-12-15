@@ -5,6 +5,8 @@ For each basis element X we find an explicit B with X = (1 - S)(1 + U + U^2) B a
 trapped >= 15 without using the Farey/Manin argument. With escaping >= 15 (escape_dim_exact.py, reduction mod p)
 and dim ker M = 30, this gives escaping = trapped = 15 by two independent routes.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 from math import lcm
 from sympy import SparseMatrix
 import modular_symbol_dimension as msd

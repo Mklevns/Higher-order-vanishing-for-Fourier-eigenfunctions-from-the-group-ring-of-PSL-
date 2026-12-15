@@ -14,6 +14,8 @@ Membership is decided by EXACT integer ranks:  rank[L_a | x] == rank[L_a] + (x e
 Input CSV: either the integer format of cert_extract.py (a0,a1,b0,b1,c0,c1,d0,d1) or the
 string format "coefficient,a,b,c,d" with entries like "-1+1φ". Rows are W; X = W + eps*S*W.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import argparse
 import csv
 import re

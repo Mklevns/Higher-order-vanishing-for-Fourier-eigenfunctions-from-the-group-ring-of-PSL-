@@ -3,6 +3,8 @@ Usage: python check_cuspidal_sweep.py 3 7 11 13 19 29
 The last column lists modular rank defects. Empty means certified in characteristic zero.
 Uses NumPy and SymPy. The dense Fourier kernel uses cubic memory in the residue size.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 
 from pathlib import Path
 import numpy as np, sympy as s, itertools, csv, sys

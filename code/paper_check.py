@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks of claims in unimodular_box_second_order_certificates.tex."""
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import csv
 import re
 import subprocess

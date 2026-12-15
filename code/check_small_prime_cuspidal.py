@@ -1,3 +1,5 @@
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import csv
 from pathlib import Path
 import sympy as s

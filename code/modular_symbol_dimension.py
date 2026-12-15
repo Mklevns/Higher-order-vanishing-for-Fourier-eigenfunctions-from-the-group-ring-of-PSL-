@@ -1,4 +1,6 @@
 """Exact H=3 minus-parity relation-ideal quotient, using tagged Farey boundaries."""
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import csv
 from itertools import combinations, product
 from pathlib import Path

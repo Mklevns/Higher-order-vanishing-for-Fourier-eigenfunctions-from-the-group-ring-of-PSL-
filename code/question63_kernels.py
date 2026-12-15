@@ -1,6 +1,8 @@
 """Verify the exceptional kernels over Q(zeta_5) and Q(zeta_15).
 Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 
 import csv
 import itertools

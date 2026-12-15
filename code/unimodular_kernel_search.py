@@ -11,6 +11,8 @@ Supports:
   - Two-prime verification (61-bit Mersenne prime + 62-bit prime)
   - Optional CRT + rational reconstruction to extract an exact integer certificate CSV
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 
 import argparse
 import re
