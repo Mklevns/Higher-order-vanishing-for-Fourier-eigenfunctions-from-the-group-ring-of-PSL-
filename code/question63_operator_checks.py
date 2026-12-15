@@ -1,5 +1,5 @@
 """Certificate checks for low-degree relations, commutators and diagonal dominance.
-Contributed by Gemini Neon (see docs/question63_notes.md).
+Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
 
 import sys

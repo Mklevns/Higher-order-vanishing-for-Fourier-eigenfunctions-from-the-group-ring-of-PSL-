@@ -71,7 +71,7 @@ T36 = """1|-2+φ|-1+φ|-1-φ|φ
 
 def write_int_csv(path, W):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")  # match the committed LF file, so reruns leave it unchanged
         w.writerow(["coefficient", "a0", "a1", "b0", "b1", "c0", "c1", "d0", "d1"])
         for c, g in W:
             w.writerow([c, *[x for e in g for x in e]])

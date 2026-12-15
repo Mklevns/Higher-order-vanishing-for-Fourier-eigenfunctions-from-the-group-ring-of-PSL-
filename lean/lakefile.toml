@@ -5,4 +5,5 @@ defaultTargets = ["Unimodular"]
 [[lean_lib]]
 name = "Unimodular"
 
-# The two H = 12 third-order certificates are large; build them with `lake build Unimodular.Order3`.
+# The two H = 12 third-order certificates are large (~20-25 GB of memory each); build them one at a time with
+# `lake build Unimodular.Order3Plus` and `lake build Unimodular.Order3Minus`.

@@ -1,5 +1,5 @@
 """Exact group-ring checks for the two certificates.
-Contributed by Gemini Neon (see docs/question63_notes.md).
+Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
 
 import csv

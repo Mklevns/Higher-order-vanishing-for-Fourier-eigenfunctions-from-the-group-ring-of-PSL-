@@ -1,6 +1,6 @@
 # Question 6.3: extended sweep, divisibility results and exceptional kernels
 
-Contributed by Gemini Neon, at revision 74fe1d6. What is in this repository, and how it is checked:
+Contributed by Gemini Neon (a Google Gemini AI model), at revision 74fe1d6. What is in this repository, and how it is checked:
 
 - **Extended sweep.** `logs/cuspidal_order_norm1399.txt` holds 1,004 nonzero determinant witnesses for the 121 odd unramified prime ideals with 529 < N(𝔭) ≤ 1399 and the inert primes of norm 1849, 2209 and 2809 (30,982 cuspidal constituents). It was produced independently by this repository's `code/cuspidal_order_sweep.py`; the output is identical to the contributed table. Rebuild it with
   `python cuspidal_order_sweep.py 37 43 47 53 541 569 571 599 601 619 631 641 659 661 691 701 709 719 739 751 761 769 809 811 821 829 839 859 881 911 919 929 941 971 991 1009 1019 1021 1031 1039 1049 1051 1061 1069 1091 1109 1129 1151 1171 1181 1201 1229 1231 1249 1259 1279 1289 1291 1301 1319 1321 1361 1381 1399`

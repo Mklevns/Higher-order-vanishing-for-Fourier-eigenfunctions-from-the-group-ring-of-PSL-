@@ -2,7 +2,7 @@
 
 Run with the certificate CSV path. The output is JSON Lines, with coefficients
 in descending degree and torus-character labels taken up to inversion.
-Contributed by Gemini Neon (see docs/question63_notes.md).
+Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
 
 import csv

@@ -1,5 +1,5 @@
 """Verify the exceptional kernels over Q(zeta_5) and Q(zeta_15).
-Contributed by Gemini Neon (see docs/question63_notes.md).
+Contributed by Gemini Neon, a Google Gemini AI model (see docs/question63_notes.md).
 """
 
 import csv

@@ -2,7 +2,7 @@
 """
 cert_order4_counting.py
 =======================
-Contributed by Gemini Neon. Proves Theorem D of the paper (the fourth-order
+Contributed by Gemini Neon (a Google Gemini AI model). Proves Theorem D of the paper (the fourth-order
 conjecture of version 1.1 is false); independently re-checked by
 verify_counting_cert.py.
 
